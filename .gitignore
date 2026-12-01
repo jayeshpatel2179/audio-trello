@@ -1,0 +1,16 @@
+# Secrets - never commit
+config.json
+service_account.json
+*.json.bak
+.env
+
+# Runtime files
+bot.log
+*.log
+data/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

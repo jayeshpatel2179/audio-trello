@@ -1,0 +1,5 @@
+python-telegram-bot>=21.6
+requests>=2.32
+openai>=1.54
+google-api-python-client>=2.151
+google-auth>=2.36
