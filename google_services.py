@@ -1,4 +1,6 @@
 """Google Docs + Google Sheets helpers (service-account login)."""
+import json
+
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
 
@@ -8,9 +10,14 @@ _SCOPES = [
     "https://www.googleapis.com/auth/documents",
     "https://www.googleapis.com/auth/spreadsheets",
 ]
-_creds = service_account.Credentials.from_service_account_file(
-    config.GOOGLE_SERVICE_ACCOUNT_FILE, scopes=_SCOPES
-)
+if config.GOOGLE_SERVICE_ACCOUNT_JSON:
+    _creds = service_account.Credentials.from_service_account_info(
+        json.loads(config.GOOGLE_SERVICE_ACCOUNT_JSON), scopes=_SCOPES
+    )
+else:
+    _creds = service_account.Credentials.from_service_account_file(
+        config.GOOGLE_SERVICE_ACCOUNT_FILE, scopes=_SCOPES
+    )
 _docs = build("docs", "v1", credentials=_creds, cache_discovery=False)
 _sheets = build("sheets", "v4", credentials=_creds, cache_discovery=False).spreadsheets()
 

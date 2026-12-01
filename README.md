@@ -20,6 +20,14 @@ files in `data/` instead of Google.
 `config.json` and `service_account.json` contain secrets and are git-ignored —
 never commit them.
 
+### Or use environment variables (servers, e.g. Railway)
+Every setting can also be an environment variable with the upper-case name
+(`TELEGRAM_BOT_TOKEN`, `TRELLO_TOKEN`, ...), or a `.env` file next to `bot.py`.
+Priority: environment > `.env` > `config.json`. On a server use:
+- `CLIENTS` = the clients JSON on one line
+- `GOOGLE_SERVICE_ACCOUNT_JSON` = the whole service-account key JSON on one line
+- `ALLOWED_CHAT_IDS` = comma-separated chat IDs
+
 ## Setup
 ```
 cd custom-bot
